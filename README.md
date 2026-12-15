@@ -1,5 +1,7 @@
 # Whatbytes Store
 
+Live demo: https://whatbytes-storefront-neon.vercel.app
+
 Storefront built for the Whatbytes frontend intern assignment. It has a product listing with
 filters, a product detail page and a cart that survives a page reload. Next.js App Router,
 TypeScript, Tailwind CSS.
@@ -67,4 +69,5 @@ public/products/      product images
 
 ## Deploying
 
-There are no environment variables to set, so `npx vercel` is the whole deployment.
+The project is connected to Vercel, so a push to `main` goes live on its own. There are no
+environment variables to set, and a fresh clone deploys with `npx vercel`.
