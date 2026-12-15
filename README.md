@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Whatbytes Store
 
-## Getting Started
+Storefront built for the Whatbytes frontend intern assignment. It has a product listing with
+filters, a product detail page and a cart that survives a page reload. Next.js App Router,
+TypeScript, Tailwind CSS.
 
-First, run the development server:
+## Run it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000. Other scripts are `npm run build`, `npm start` and
+`npm run lint`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Pages
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Home (`/`) puts the search field and the cart count in the header, a filter sidebar for
+category, price and brand on the left, and the product grid beside it. The grid is three
+columns on desktop, two on tablet and one on mobile.
 
-## Learn More
+The detail page (`/product/[id]`) sets a large image next to the title, price, rating,
+description, category and brand, with a quantity selector and the add to cart button. An id
+that does not exist renders the 404 page.
 
-To learn more about Next.js, take a look at the following resources:
+The cart (`/cart`) lists what you added with quantity controls and a remove button, then the
+price summary.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Filtering and state
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Filters live in the URL: `/?category=electronics&price=0-300&brand=nexa&q=phone`. Change a
+filter and the URL changes with it, so any filtered view can be bookmarked or sent to someone
+else. Search matches the product name, category and brand, case insensitive. When nothing
+matches, the grid is replaced by an empty state with a button that clears the filters.
 
-## Deploy on Vercel
+Cart lines sit in React Context and are written to `localStorage` on every change. Reload the
+page and the cart is still there.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Choices I made
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Product data is a typed array in `lib/products.ts`. The assignment had no API, so there is no
+fetch layer in the way.
+
+The price filter uses a single maximum, which is what the slider in the mockup shows. A second
+thumb for a minimum price would have repeated the same control.
+
+The cart page ends at the price summary. Checkout was not part of the assignment, so no button
+leads to a dead end.
+
+## Code layout
+
+```
+app/
+  page.tsx            listing page (filters + grid)
+  product/[id]/       detail page
+  cart/               cart page
+  not-found.tsx       404
+components/
+  Header, SearchField, FilterPanel, Catalog, ProductCard,
+  ProductActions, AddToCartButton, StarRating, CartView, Footer
+lib/
+  products.ts         product data, filtering, price parsing
+  cart.tsx            cart context with localStorage persistence
+public/products/      product images
+```
+
+## Deploying
+
+There are no environment variables to set, so `npx vercel` is the whole deployment.
